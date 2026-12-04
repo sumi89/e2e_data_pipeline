@@ -1,6 +1,6 @@
 
 import pyodbc
-from config import MSSQL_CONN_STR
+from config import MSSQL_CONN_STR, DB_DATABASE
 from logger import get_logger
 
 logger = get_logger("DatabaseConnection")
@@ -11,8 +11,13 @@ def get_db_connection() -> pyodbc.Connection:
     """Establishes and returns a pyodbc connection object."""
     try:
         logger.info("Connecting to MS SQL Server...")
+        logger.info(
+            "Connecting to MS SQL Server database: %s", DB_DATABASE
+        )
         conn = pyodbc.connect(MSSQL_CONN_STR)
-        logger.info("Connection established successfully.")
+        logger.info(
+            "Connection established successfully for database: %s", DB_DATABASE
+        )
         return conn
     except Exception as e:
         logger.error(f"Failed to connect to MS SQL Server: {e}")
