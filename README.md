@@ -13,7 +13,6 @@ e2e_data_pipeline/
 │   │   ├── __init__.py
 │   │   └── orchestrator.py
 │   └── enrollment/           # Future reporting pipeline area
-├── .env                      # Local configuration; do not commit
 ├── .gitignore
 ├── config.py                 # Reads configuration settings
 ├── db_connection.py          # SQL Server connection and diagnostics
@@ -69,7 +68,7 @@ py -m venv .venv
 pip install -r requirements.txt
 ```
 
-Set up the local `.env` values expected by `config.py` (for example, the SQL Server driver, server, database, and authentication settings). **Do not commit `.env`, passwords, or connection secrets.** Check `.gitignore` before pushing.
+Set up the local `.env` values expected by `config.py` (for example, the SQL Server driver, server, database, and authentication settings).
 
 ### Run
 
