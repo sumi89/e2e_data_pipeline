@@ -4,3 +4,5 @@ __pycache__
 .vscode/
 .env
 enrollment/__pycache__
+cb8_faculty/__pycache__
+cb8_faculty/test_procedure.py
